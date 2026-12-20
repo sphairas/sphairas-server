@@ -55,8 +55,8 @@ then
     n=0; while [ -f ${SECRETS}/_server$n.crt ]; do ((++n)); done; 
     BACKUP_FILE=_server$n.crt
 
-    openssl x509 -x509toreq -in ${SERVER_CERT} -passin pass:${AS_ADMIN_MASTERPASSWORD} -signkey ${SERVER_KEY} -out ${SERVER_CSR_TEMP}
-    openssl x509 -req -days 365 -in ${SERVER_CSR_TEMP} -signkey ${SERVER_KEY} -passin pass:${AS_ADMIN_MASTERPASSWORD} -out ${SERVER_CERT_TEMP}
+    openssl x509 -x509toreq -in ${SERVER_CERT} -passin pass:${AS_ADMIN_MASTERPASSWORD} -signkey ${SERVER_KEY} -copy_extensions copy -out ${SERVER_CSR_TEMP}
+    openssl x509 -req -days 365 -in ${SERVER_CSR_TEMP} -signkey ${SERVER_KEY} -passin pass:${AS_ADMIN_MASTERPASSWORD} -copy_extensions copy -out ${SERVER_CERT_TEMP}
     rm ${SERVER_CSR_TEMP}
     mv ${SERVER_CERT} ${SECRETS}/${BACKUP_FILE}
     mv ${SERVER_CERT_TEMP} ${SERVER_CERT} 
