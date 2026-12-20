@@ -28,11 +28,17 @@ public class ApplicationConfig extends Application {
      * out calling this method in getClasses().
      */
     private void addRestResourceClasses(Set<Class<?>> resources) {
+        resources.add(org.thespheres.betula.calendar.rest.ReportDatesResource.class);
+        resources.add(org.thespheres.betula.calendar.rest.StudentsResource.class);
+        resources.add(org.thespheres.betula.calendar.rest.TicketsResource.class);
         resources.add(org.thespheres.betula.server.beans.clients.AmbiguousDateExceptionMapper.class);
         resources.add(org.thespheres.betula.server.beans.clients.InternalParamConverterProvider.class);
+        resources.add(org.thespheres.betula.server.beans.clients.json.JsonbContextResolver.class);
+        resources.add(org.thespheres.betula.server.service.AppResourceReadResource.class);
         resources.add(org.thespheres.betula.server.service.DbServiceResource.class);
         resources.add(org.thespheres.betula.server.service.FastTargetDocumentsRestService.class);
         resources.add(org.thespheres.betula.server.service.InternalAPI.class);
+        resources.add(org.thespheres.betula.server.service.ReportsResource.class);
         resources.add(org.thespheres.betula.server.service.UnitsServiceResource.class);
         resources.add(org.thespheres.betula.server.service.dav.AppResourcesResource.class);
     }

@@ -42,12 +42,13 @@
                     <span>#{config.appName}</span>
                 </div>
 
-                <h:form class="app-user-section">
+                <h:form id="userForm" class="app-user-section">
                     <div class="user-info">
                         <i class="pi pi-user"></i>
                         <span>#{user.commonName}</span>
                     </div>
-                    <p:commandButton 
+                    <p:commandButton
+                        id="logoutButton"
                         value="#{bundle['main.logout']}" 
                         icon="pi pi-sign-out" 
                         styleClass="p-button-sm p-button-outlined p-button-secondary"
@@ -190,7 +191,7 @@
         </p:dialog>
 
         <!-- PrimeFaces Idle Monitor -->
-        <p:idleMonitor timeout="120000" onidle="handleIdle();" />
+        <p:idleMonitor timeout="120000" onidle="document.getElementById('userForm:logoutButton').click();" />
 
         <p:messages />
 
