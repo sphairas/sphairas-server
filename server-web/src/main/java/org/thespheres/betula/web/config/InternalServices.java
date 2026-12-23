@@ -24,6 +24,7 @@ import org.thespheres.betula.document.MarkerFactory;
 import org.thespheres.betula.document.Signee;
 import org.thespheres.betula.assess.Grade;
 import org.thespheres.betula.assess.GradeFactory;
+import org.thespheres.betula.document.util.Identities;
 import org.thespheres.betula.server.beans.FastTermTargetDocument;
 import org.thespheres.betula.server.beans.FastTextTermTargetDocument;
 import org.thespheres.betula.server.beans.ReportsBean;
@@ -101,9 +102,11 @@ public class InternalServices {
 
     public Collection<DocumentId> getTargetAssessmentDocuments(final UnitId unit) {
         final String[] results = config.getInternalClient().getTargetAssessmentDocuments(unit, actingSignee(), actingRoles());
-        return results == null ? null : Arrays.stream(results)
-                .map(DocumentId::valueOf)
-                .toList();
+        try (var ignored = Identities.lenient()) {
+            return results == null ? null : Arrays.stream(results)
+                    .map(DocumentId::valueOf)
+                    .toList();
+        }
     }
 
     public Collection<DocumentId> getTargetAssessmentDocumentsForTerm(final UnitId unit, final TermId term) {
