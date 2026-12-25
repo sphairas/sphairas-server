@@ -12,6 +12,7 @@ import org.thespheres.betula.document.DocumentId;
 import org.thespheres.betula.entities.DocumentStringMapDocumentEntity;
 import org.thespheres.betula.entities.SigneeUnitMapDocumentEntity;
 import org.thespheres.betula.entities.StudentMarkerMapDocumentEntity;
+import org.thespheres.betula.entities.UnitStringMapDocumentEntity;
 import org.thespheres.betula.services.ws.CommonDocuments;
 
 /**
@@ -32,7 +33,7 @@ public class CommonDocumentsInitializer {
         try {
             ensure(CommonDocuments.PRIMARY_UNIT_HEAD_TEACHERS_DOCID, SigneeUnitMapDocumentEntity.class);
             ensure(CommonDocuments.STUDENT_CAREERS_DOCID, StudentMarkerMapDocumentEntity.class);
-            ensure(CommonDocuments.COMMON_NAMES_DOCID, DocumentStringMapDocumentEntity.class);
+            ensure(CommonDocuments.COMMON_NAMES_DOCID, UnitStringMapDocumentEntity.class);
             ensure(CommonDocuments.SUBJECT_NAMES_DOCID, DocumentStringMapDocumentEntity.class);
         } catch (RuntimeException ex) {
             Logger.getLogger(CommonDocumentsInitializer.class.getName()).log(Level.WARNING, "Could not ensure common documents.", ex);
@@ -50,6 +51,8 @@ public class CommonDocumentsInitializer {
                 e = new SigneeUnitMapDocumentEntity(id, null);
             } else if (type == StudentMarkerMapDocumentEntity.class) {
                 e = new StudentMarkerMapDocumentEntity(id, null);
+            } else if (type == UnitStringMapDocumentEntity.class) {
+                e = new UnitStringMapDocumentEntity(id, null);
             } else {
                 e = new DocumentStringMapDocumentEntity(id, null);
             }

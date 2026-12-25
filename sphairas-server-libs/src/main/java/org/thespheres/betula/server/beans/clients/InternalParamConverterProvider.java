@@ -11,6 +11,7 @@ import java.util.Collections;
 import java.util.Map;
 import java.util.Optional;
 import org.thespheres.betula.assess.Grade;
+import org.thespheres.betula.document.DocumentId;
 import org.thespheres.betula.document.Marker;
 
 /**
@@ -31,6 +32,8 @@ public class InternalParamConverterProvider implements ParamConverterProvider {
             return (ParamConverter<T>) getGradeConverter();
         } else if (java.util.Date.class.equals(rawType)) {
             return (ParamConverter<T>) new DateConverter();
+        } else if (DocumentId.class.equals(rawType)) {
+            return (ParamConverter<T>) new DocumentIdConverter();
         }
         return null;
     }

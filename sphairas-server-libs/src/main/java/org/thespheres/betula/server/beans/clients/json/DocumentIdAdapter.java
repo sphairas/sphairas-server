@@ -2,6 +2,7 @@ package org.thespheres.betula.server.beans.clients.json;
 
 import jakarta.json.bind.adapter.JsonbAdapter;
 import org.thespheres.betula.document.DocumentId;
+import org.thespheres.betula.document.util.Identities;
 
 public class DocumentIdAdapter implements JsonbAdapter<DocumentId, String> {
 
@@ -12,6 +13,8 @@ public class DocumentIdAdapter implements JsonbAdapter<DocumentId, String> {
 
     @Override
     public DocumentId adaptFromJson(final String value) {
-        return value != null ? DocumentId.valueOf(value) : null;
+        try (var ignored = Identities.lenient()) {
+            return value != null ? DocumentId.valueOf(value) : null;
+        }
     }
 }

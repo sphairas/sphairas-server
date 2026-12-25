@@ -42,6 +42,12 @@
     
     <dependencyManagement>
         <dependencies>
+            <!-- Keep transitive library versions consistent across modules, regardless of dependency order. -->
+            <dependency>
+                <groupId>org.thespheres</groupId>
+                <artifactId>library</artifactId>
+                <version>0.2.17</version>
+            </dependency>
             <dependency>
                 <groupId>fish.payara.api</groupId>
                 <artifactId>payara-bom</artifactId>

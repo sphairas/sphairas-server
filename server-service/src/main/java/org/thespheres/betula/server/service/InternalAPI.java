@@ -37,6 +37,7 @@ import org.thespheres.betula.assess.Grade;
 import org.thespheres.betula.document.DocumentId;
 import org.thespheres.betula.document.Marker;
 import org.thespheres.betula.document.Signee;
+import org.thespheres.betula.document.util.Identities;
 import org.thespheres.betula.entities.BaseTicketEntity;
 import org.thespheres.betula.entities.GradeTargetAssessmentEntity;
 import org.thespheres.betula.entities.facade.GradeTargetDocumentFacade;
@@ -323,11 +324,13 @@ public class InternalAPI {
             @HeaderParam("X-Betula-Signee") Signee actingSignee,
             @HeaderParam("X-Betula-Roles") String actingRoles) {
         setActingSubject(actingSignee, actingRoles);
-        final Map<DocumentId, FastTermTargetDocument> documents = targetDocuments.entrySet().stream()
-                .collect(Collectors.toMap(entry -> DocumentId.valueOf(entry.getKey()), Map.Entry::getValue));
-        return fastTargetDocuments.get().getTargetAssessmentDocumentsForTerm(unit, term, documents).stream()
-                .map(DocumentId::toString)
-                .toArray(String[]::new);
+        try (var ignored = Identities.lenient()) {
+            final Map<DocumentId, FastTermTargetDocument> documents = targetDocuments.entrySet().stream()
+                    .collect(Collectors.toMap(entry -> DocumentId.valueOf(entry.getKey()), Map.Entry::getValue));
+            return fastTargetDocuments.get().getTargetAssessmentDocumentsForTerm(unit, term, documents).stream()
+                    .map(DocumentId::toString)
+                    .toArray(String[]::new);
+        }
     }
 
     @POST
@@ -341,11 +344,13 @@ public class InternalAPI {
             @HeaderParam("X-Betula-Signee") Signee actingSignee,
             @HeaderParam("X-Betula-Roles") String actingRoles) {
         setActingSubject(actingSignee, actingRoles);
-        final Map<DocumentId, FastTextTermTargetDocument> documents = targetDocuments.entrySet().stream()
-                .collect(Collectors.toMap(entry -> DocumentId.valueOf(entry.getKey()), Map.Entry::getValue));
-        return fastTargetDocuments.get().getTextTargetAssessmentDocumentsForTerm(unit, term, documents).stream()
-                .map(DocumentId::toString)
-                .toArray(String[]::new);
+        try (var ignored = Identities.lenient()) {
+            final Map<DocumentId, FastTextTermTargetDocument> documents = targetDocuments.entrySet().stream()
+                    .collect(Collectors.toMap(entry -> DocumentId.valueOf(entry.getKey()), Map.Entry::getValue));
+            return fastTargetDocuments.get().getTextTargetAssessmentDocumentsForTerm(unit, term, documents).stream()
+                    .map(DocumentId::toString)
+                    .toArray(String[]::new);
+        }
     }
 
     @GET
@@ -368,14 +373,16 @@ public class InternalAPI {
             @HeaderParam("X-Betula-Signee") Signee actingSignee,
             @HeaderParam("X-Betula-Roles") String actingRoles) {
         setActingSubject(actingSignee, actingRoles);
-        return Arrays.stream(documents)
-                .map(DocumentId::valueOf)
-                .map(document -> new TargetDocumentMarkers(document.toString(),
-                        Optional.ofNullable(fastTargetDocuments.get().getDocumentMarkers(document))
-                                .orElseGet(java.util.Collections::emptySet).stream()
-                                .map(Marker::toString)
-                                .toList()))
-                .toArray(TargetDocumentMarkers[]::new);
+        try (var ignored = Identities.lenient()) {
+            return Arrays.stream(documents)
+                    .map(DocumentId::valueOf)
+                    .map(document -> new TargetDocumentMarkers(document.toString(),
+                    Optional.ofNullable(fastTargetDocuments.get().getDocumentMarkers(document))
+                            .orElseGet(java.util.Collections::emptySet).stream()
+                            .map(Marker::toString)
+                            .toList()))
+                    .toArray(TargetDocumentMarkers[]::new);
+        }
     }
 
     @GET
@@ -419,8 +426,10 @@ public class InternalAPI {
             @HeaderParam("X-Betula-Signee") Signee actingSignee,
             @HeaderParam("X-Betula-Roles") String actingRoles) {
         setActingSubject(actingSignee, actingRoles);
-        return fastTargetDocuments.get().findSingleChecked(unit, term, student,
-                Arrays.stream(documents).map(DocumentId::valueOf).toList());
+        try (var ignored = Identities.lenient()) {
+            return fastTargetDocuments.get().findSingleChecked(unit, term, student,
+                    Arrays.stream(documents).map(DocumentId::valueOf).toList());
+        }
     }
 
     private void setActingSubject(final Signee signee, final String roles) {
