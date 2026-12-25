@@ -111,9 +111,11 @@ public class InternalServices {
 
     public Collection<DocumentId> getTargetAssessmentDocumentsForTerm(final UnitId unit, final TermId term) {
         final String[] results = config.getInternalClient().getTargetAssessmentDocumentsForTerm(unit, term, actingSignee(), actingRoles());
-        return results == null ? null : Arrays.stream(results)
-                .map(DocumentId::valueOf)
-                .toList();
+        try (var ignored = Identities.lenient()) {
+            return results == null ? null : Arrays.stream(results)
+                    .map(DocumentId::valueOf)
+                    .toList();
+        }
     }
 
     public Collection<DocumentId> getTargetAssessmentDocumentsForTerm(final UnitId unit, final TermId term, final Map<DocumentId, FastTermTargetDocument> documents) {
@@ -123,9 +125,11 @@ public class InternalServices {
         if (results == null) {
             return null;
         }
-        final List<DocumentId> ids = Arrays.stream(results).map(DocumentId::valueOf).toList();
-        ids.forEach(d -> documents.computeIfAbsent(d, this::getFastTermTargetDocument));
-        return ids;
+        try (var ignored = Identities.lenient()) {
+            final List<DocumentId> ids = Arrays.stream(results).map(DocumentId::valueOf).toList();
+            ids.forEach(d -> documents.computeIfAbsent(d, this::getFastTermTargetDocument));
+            return ids;
+        }
     }
 
     public Collection<DocumentId> getTextTargetAssessmentDocumentsForTerm(final UnitId unit, final TermId term, final Map<DocumentId, FastTextTermTargetDocument> documents) {
@@ -135,9 +139,11 @@ public class InternalServices {
         if (results == null) {
             return null;
         }
-        final List<DocumentId> ids = Arrays.stream(results).map(DocumentId::valueOf).toList();
-        ids.forEach(d -> documents.computeIfAbsent(d, this::getFastTextTermTargetDocument));
-        return ids;
+        try (var ignored = Identities.lenient()) {
+            final List<DocumentId> ids = Arrays.stream(results).map(DocumentId::valueOf).toList();
+            ids.forEach(d -> documents.computeIfAbsent(d, this::getFastTextTermTargetDocument));
+            return ids;
+        }
     }
 
     public Collection<Marker> getDocumentMarkers(final DocumentId document) {
@@ -153,8 +159,10 @@ public class InternalServices {
         final TargetDocumentMarkers[] results = config.getInternalClient().getTargetDocumentMarkers(payload, actingSignee(), actingRoles());
         final Map<DocumentId, Collection<Marker>> markers = new HashMap<>();
         for (final TargetDocumentMarkers result : results) {
-            markers.put(DocumentId.valueOf(result.document),
-                    result.markers.stream().map(MarkerFactory::resolve).toList());
+            try (var ignored = Identities.lenient()) {
+                markers.put(DocumentId.valueOf(result.document),
+                        result.markers.stream().map(MarkerFactory::resolve).toList());
+            }
         }
         return markers;
     }
@@ -189,7 +197,9 @@ public class InternalServices {
         final String[] ids = create
                 ? config.getInternalClient().findOrCreateReports(student, term)
                 : config.getInternalClient().findReports(student, term);
-        return Arrays.stream(ids).map(DocumentId::valueOf).toArray(DocumentId[]::new);
+        try (var ignored = Identities.lenient()) {
+            return Arrays.stream(ids).map(DocumentId::valueOf).toArray(DocumentId[]::new);
+        }
     }
 
     public StudentId getReportStudent(final DocumentId document) {
@@ -216,10 +226,12 @@ public class InternalServices {
         if (documents.isEmpty()) {
             return Map.of();
         }
-        return Arrays.stream(config.getInternalClient().getReportMarkers(new ArrayList<>(documents)))
-                .collect(java.util.stream.Collectors.toMap(
-                        result -> DocumentId.valueOf(result.document),
-                        result -> result.markers.stream().map(MarkerFactory::resolve).toArray(Marker[]::new)));
+        try (var ignored = Identities.lenient()) {
+            return Arrays.stream(config.getInternalClient().getReportMarkers(new ArrayList<>(documents)))
+                    .collect(java.util.stream.Collectors.toMap(
+                            result -> DocumentId.valueOf(result.document),
+                            result -> result.markers.stream().map(MarkerFactory::resolve).toArray(Marker[]::new)));
+        }
     }
 
     public boolean addReportMarker(final DocumentId document, final Marker marker) {
