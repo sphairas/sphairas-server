@@ -23,10 +23,7 @@ public class LdapEnvIdentityStore implements IdentityStore {
 
     @PostConstruct
     public void produceLdapConfig() {
-        if (System.getenv("LDAP_URL") == null
-                || System.getenv("LDAP_CALLER_BASE_DN") == null
-                || System.getenv("LDAP_BIND_USER") == null
-                || System.getenv("LDAP_PASSWORD") == null) {
+        if (!PasswordLoginConfig.isLdapConfigured()) {
             Logger.getLogger(LdapEnvIdentityStore.class.getName()).info("Ldap-Login nicht initialisiert.");
             return;
         }

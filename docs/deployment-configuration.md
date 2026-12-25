@@ -21,6 +21,13 @@ authentication; the service WAR's `ServiceAuthHandler` implements a
 certificate-based `HttpAuthenticationMechanism`. A mechanism handler alone
 does not register an authentication mechanism.
 
+The login page shows OAuth2 when `OAUTH_PROVIDER_URI`, `OAUTH_CLIENT_ID`, and
+`OAUTH_CLIENT_SECRET` are all nonblank. Password login is shown when
+`ISERV_IMAP_HOST` is nonblank, or when all of `LDAP_URL`,
+`LDAP_CALLER_BASE_DN`, `LDAP_BIND_USER`, and `LDAP_PASSWORD` are nonblank.
+These checks do not verify that the configured servers are reachable. The
+legacy `WEB_MODULE_AUTHENTICATION` setting does not select an identity store.
+
 ## Service API URL
 
 Set `BETULA_SERVICE_API_URL` in the environment of the Payara process, or set

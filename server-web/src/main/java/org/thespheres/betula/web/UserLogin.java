@@ -18,6 +18,7 @@ import jakarta.validation.constraints.NotNull;
 import java.io.IOException;
 import org.thespheres.betula.services.web.WebUIConfiguration;
 import org.thespheres.betula.web.auth.OAuthConfig;
+import org.thespheres.betula.web.auth.PasswordLoginConfig;
 
 @Named("login")
 @ViewScoped
@@ -61,6 +62,10 @@ public class UserLogin implements Serializable {
 
     public boolean isOauthEnabled() {
         return OAuthConfig.isEnabled();
+    }
+
+    public boolean isPasswordLoginEnabled() {
+        return PasswordLoginConfig.isConfigured();
     }
 
     public String getHeaderLabel() {

@@ -25,56 +25,59 @@
                         
                         <p:messages id="messages" showDetail="false" closable="true"/>
                         
-                        <!-- Username field -->
-                        <div class="field">
-                            <label for="username" class="block mb-2 font-medium">
-                                #{bundle['login.username']}
-                            </label>
-                            <p:inputText id="username" 
-                                         value="#{login.username}" 
-                                         required="true"
-                                         requiredMessage="#{bundle['login.username.required']}"
-                                         autocomplete="username"
-                                         placeholder="#{bundle['login.username']}"
-                                         styleClass="w-full"/>
-                        </div>
+                        <h:panelGroup layout="block" rendered="#{login.passwordLoginEnabled}">
+                            <!-- Username field -->
+                            <div class="field">
+                                <label for="username" class="block mb-2 font-medium">
+                                    #{bundle['login.username']}
+                                </label>
+                                <p:inputText id="username"
+                                             value="#{login.username}"
+                                             required="true"
+                                             requiredMessage="#{bundle['login.username.required']}"
+                                             autocomplete="username"
+                                             placeholder="#{bundle['login.username']}"
+                                             styleClass="w-full"/>
+                            </div>
 
-                        <!-- Password field -->
-                        <div class="field">
-                            <label for="password" class="block mb-2 font-medium">
-                                #{bundle['login.password']}
-                            </label>
-                            <p:password id="password" 
-                                        value="#{login.password}" 
-                                        required="true"
-                                        requiredMessage="#{bundle['login.password.required']}"
-                                        feedback="false"
-                                        autocomplete="current-password"
-                                        placeholder="#{bundle['login.password']}"
-                                        styleClass="w-full"/>
-                        </div>
+                            <!-- Password field -->
+                            <div class="field">
+                                <label for="password" class="block mb-2 font-medium">
+                                    #{bundle['login.password']}
+                                </label>
+                                <p:password id="password"
+                                            value="#{login.password}"
+                                            required="true"
+                                            requiredMessage="#{bundle['login.password.required']}"
+                                            feedback="false"
+                                            autocomplete="current-password"
+                                            placeholder="#{bundle['login.password']}"
+                                            styleClass="w-full"/>
+                            </div>
 
-                        <!-- Login button -->
-                        <div class="field mt-4">
-                            <p:commandButton id="submit" 
-                                             value="#{bundle['login.submit']}" 
-                                             action="#{login.doLogin}" 
-                                             update="loginPanel"
-                                             ajax="false"
-                                             icon="pi pi-sign-in"
-                                             styleClass="w-full p-button-lg"/>
-                        </div>
+                            <!-- Login button -->
+                            <div class="field mt-4">
+                                <p:commandButton id="submit"
+                                                 value="#{bundle['login.submit']}"
+                                                 action="#{login.doLogin}"
+                                                 update="loginPanel"
+                                                 ajax="false"
+                                                 icon="pi pi-sign-in"
+                                                 styleClass="w-full p-button-lg"/>
+                            </div>
+                        </h:panelGroup>
+
+                        <h:panelGroup layout="block" rendered="#{login.oauthEnabled}">
+                            <p:button id="oauthLogin"
+                                      value="#{bundle['login.oauth']}"
+                                      href="#{request.contextPath}/oauth2/login"
+                                      icon="pi pi-external-link"
+                                      styleClass="w-full p-button-outlined"/>
+                        </h:panelGroup>
+                        <h:outputText value="#{bundle['login.unavailable']}"
+                                      rendered="#{not login.passwordLoginEnabled and not login.oauthEnabled}"/>
                     </p:panel>
                 </h:form>
-
-                <!-- OAuth2 login: handled by AuthHandler for /oauth2/* -->
-                <h:panelGroup layout="block" styleClass="mt-6 pt-4 border-top-1 surface-border" rendered="#{login.oauthEnabled}">
-                    <p:button id="oauthLogin"
-                              value="#{bundle['login.oauth']}"
-                              href="#{request.contextPath}/oauth2/login"
-                              icon="pi pi-external-link"
-                              styleClass="w-full p-button-outlined"/>
-                </h:panelGroup>
             </div>
         </div>
 
