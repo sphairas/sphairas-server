@@ -28,6 +28,9 @@ services:
     environment:
       # Start with --env-file docker.env; add a second --env-file for instance overrides.
       - "SPHAIRAS_PROVIDER=${SPHAIRAS_PROVIDER:?Set SPHAIRAS_PROVIDER using --env-file}"
+      - "SPHAIRAS_HOSTNAME"
+      - "LOGINDOMAIN"
+      - "BETULA_SERVICE_API_URL=${BETULA_SERVICE_API_URL:-}"
       - "OAUTH_PROVIDER_URI"
       - "OAUTH_CLIENT_ID"
       - "OAUTH_CLIENT_SECRET"

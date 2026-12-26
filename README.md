@@ -30,7 +30,7 @@ Then pass it after the base file:
 docker compose -p school-b --env-file docker.env --env-file /path/to/school-b.env up -d
 ```
 
-The second file overrides the first for Compose variable substitution. The four variables above are passed to the app; `docker.env` also supplies the app's other settings, subject to overrides in the Compose `environment` section. Shell variables take precedence over both files. Keep override files containing secrets outside the repository or explicitly ignore them.
+The second file overrides the first for Compose variable substitution. The Compose `environment` section explicitly passes the provider, hostname, login domain, service API URL, and OAuth settings to the app. Other app settings must also be passed through that section or a service-level `env_file`; `--env-file` alone does not pass them to the container. Shell variables take precedence over both files. Keep override files containing secrets outside the repository or explicitly ignore them.
 
 The services use fixed host ports, so stop one environment before starting another:
 

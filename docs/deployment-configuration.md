@@ -39,10 +39,14 @@ service API, including its context path, for example:
 BETULA_SERVICE_API_URL=https://server.example.org:8181/service/api
 ```
 
-In the Docker deployment, add the setting to `docker.env` (copied from
-`example.docker.env`). Replace the example hostname with the DNS name that the
-web server can resolve and use to reach the service. Do not leave a placeholder
-or use `localhost` unless the service is actually reachable there.
+In the Docker deployment, add the setting to the file passed to
+`docker compose --env-file`, such as `docker.env` (copied from
+`example.docker.env`) or an instance override file. Compose passes this value
+to the app container explicitly; `--env-file` alone only supplies interpolation
+values. Replace the example hostname with the DNS name that the web server can
+resolve and use to reach the service. Do not leave a placeholder or use
+`localhost` unless the service is actually reachable there. Recreate the app
+container after changing the setting.
 
 The hostname in the URL must match a DNS name in the service certificate's
 subject alternative names. Certificate hostname verification is enabled; the
